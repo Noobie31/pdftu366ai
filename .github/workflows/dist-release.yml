@@ -3,17 +3,18 @@ name: Auto Upload Dist to Release
 on:
   push:
     branches:
-      - main
+      - main  # runs whenever you push commits
 
 jobs:
-  release:
+  upload-exe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Upload exe from dist
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
+          tag_name: latest   # will create a Release named "latest" automatically
           files: dist/**/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
